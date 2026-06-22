@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 손주, 요즘 방식으로</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFCF8;
+      --fg: #2D2218;
+      --muted: #8A7566;
+      --border: #E8DDD1;
+      --primary: #E8650A;
+      --primary-light: #FDF0E8;
+      --primary-dark: #C4540A;
+      --radius: 1.25rem;
+      --font: 'Noto Sans KR', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,247,242,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-logo svg { width: 20px; height: 20px; fill: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: scale(1.03); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-lg { font-size: 1.05rem; padding: 0.9rem 2.2rem; }
+
+    /* SECTIONS */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-title { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; margin-bottom: 0.75rem; }
+    .section-sub { color: var(--muted); font-size: 1.05rem; }
+    .text-center { text-align: center; }
+    .mb-12 { margin-bottom: 3rem; }
+
+    /* BADGE */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .badge svg { width: 14px; height: 14px; }
+
+    /* HERO */
+    #hero { padding-top: 6rem; padding-bottom: 6rem; overflow: hidden; }
+    #hero h1 {
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      color: #1E150C;
+    }
+    #hero h1 span { color: var(--primary); }
+    #hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    /* PAIN */
+    #pain { background: var(--card); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .pain-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+    }
+    .pain-card .quote-icon {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 28px;
+      height: 28px;
+      opacity: 0.15;
+      color: var(--primary);
+    }
+    .pain-card blockquote {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+      color: var(--fg);
+    }
+    .pain-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* USP */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .usp-item { display: flex; gap: 1rem; padding: 1.25rem; border-radius: var(--radius); transition: background 0.15s; }
+    .usp-item:hover { background: var(--card); }
+    .usp-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .usp-icon svg { width: 20px; height: 20px; }
+    .usp-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .usp-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* CURRICULUM */
+    #curriculum { background: var(--card); }
+    .grid-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .module-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .module-card:hover { border-color: var(--primary); }
+    .module-label { font-size: 0.75rem; font-weight: 700; color: var(--primary); margin-bottom: 0.2rem; }
+    .module-age { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .module-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .module-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .module-card li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.83rem; color: var(--muted); }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(232,101,10,0.4); margin-top: 0.45rem; flex-shrink: 0; }
+
+    /* INSTRUCTOR */
+    #instructor .inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    @media (min-width: 640px) {
+      #instructor .inner { flex-direction: row; align-items: center; }
+    }
+    .avatar {
+      flex-shrink: 0;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary-light), #fff);
+      border: 4px solid #fff;
+      box-shadow: 0 8px 32px rgba(232,101,10,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar svg { width: 60px; height: 60px; color: rgba(232,101,10,0.3); }
+    #instructor blockquote {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    #instructor p { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 0.75rem; }
+
+    /* PRICING */
+    #pricing { background: var(--card); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; align-items: center; }
+    .price-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+    .price-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 8px 40px rgba(232,101,10,0.12);
+      transform: scale(1.03);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .price-card .tier-name { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .price-card .amount { font-size: 2.4rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .price-card .amount span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .price-card .desc { font-size: 0.82rem; color: var(--fg); padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); min-height: 2.5rem; }
+    .price-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.75rem; }
+    .price-card li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+    .price-card li svg { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
+
+    /* CTA */
+    #cta { background: var(--primary-light); text-align: center; padding: 6rem 1.5rem; }
+    #cta h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; margin-bottom: 1.25rem; line-height: 1.3; }
+    #cta p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 1.5rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+    /* FADE-IN */
+    .fade { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    우리 손주, 요즘 방식으로
+  </div>
+  <button class="btn btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">멤버십 시작하기</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container text-center">
+    <div class="badge fade">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      부모님께 드리는 가장 실용적인 선물
+    </div>
+    <h1 class="fade">
+      어머니도 손주 육아,<br/>
+      <span>지금 방식으로</span> 알고 싶으시잖아요
+    </h1>
+    <p class="fade">이미 다 아시지만, 세상이 변했으니까.<br/>옛날의 지혜와 요즘의 과학을 잇는 가장 따뜻한 육아 번역기.</p>
+    <a href="#pricing" class="btn btn-primary btn-lg fade">
+      유튜브 멤버십 시작하기
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="container">
+    <div class="text-center mb-12 fade">
+      <h2 class="section-title">이런 경험, 있으신가요?</h2>
+      <p class="section-sub">사랑하는 마음은 가득한데, 가끔은 조심스럽습니다.</p>
+    </div>
+    <div class="grid-3">
+      <div class="pain-card fade">
+        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        <blockquote>"등 두드려 재우면 된다고 했더니 며느리가 말린다."</blockquote>
+        <p>수면 교육이 중요해진 요즘, 옛날 방식이 통하지 않을 때</p>
+      </div>
+      <div class="pain-card fade">
+        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        <blockquote>"뭘 먹여야 하는지, 언제부터 이유식인지 헷갈린다."</blockquote>
+        <p>매년 바뀌는 이유식 지침과 알레르기 대비법</p>
+      </div>
+      <div class="pain-card fade">
+        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        <blockquote>"아파 보이는데 병원 가야 할지 지켜봐야 할지 모르겠다."</blockquote>
+        <p>응급실에 가야 하는 진짜 타이밍과 열날 때 대처법</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USP -->
+<section id="usp">
+  <div class="container">
+    <div class="text-center mb-12 fade">
+      <h2 class="section-title">이 과정이 특별한 이유</h2>
+      <p class="section-sub">기초부터 다시 배우는 게 아닙니다. 이미 키워본 분들을 위한 업데이트입니다.</p>
+    </div>
+    <div class="grid-2">
+      <div class="usp-item fade">
+        <div class="usp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div>
+          <h3>기초가 아닌 업데이트</h3>
+          <p>기본적인 기저귀 갈기가 아니라, 요즘 엄마들이 왜 그렇게 하는지 트렌드를 비교해 드립니다.</p>
+        </div>
+      </div>
+      <div class="usp-item fade">
+        <div class="usp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <h3>월령별 5분 강의</h3>
+          <p>긴 강의는 지루합니다. 지금 우리 손주 월령에 딱 필요한 내용만 5분 만에 핵심만 짚어드립니다.</p>
+        </div>
+      </div>
+      <div class="usp-item fade">
+        <div class="usp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <h3>두 갈래 맞춤 구성</h3>
+          <p>요즘 육아 트렌드 이해하기와 갑작스러운 상황별 대처법을 나누어 알려드립니다.</p>
+        </div>
+      </div>
+      <div class="usp-item fade">
+        <div class="usp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.06 12 20.06 12 20.06s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </div>
+        <div>
+          <h3>익숙한 유튜브 시청</h3>
+          <p>어려운 앱 설치나 회원가입 없이, 늘 보시던 유튜브에서 바로 편하게 시청하실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="container">
+    <div class="text-center mb-12 fade">
+      <h2 class="section-title">월령별 맞춤 커리큘럼</h2>
+      <p class="section-sub">총 37차시, 차시당 5~8분. 손주가 크는 속도에 맞춰 함께 보세요.</p>
+    </div>
+    <div class="grid-modules">
+      <div class="module-card fade">
+        <div class="module-label">Module 1</div>
+        <div class="module-age">0~6개월</div>
+        <h3>신생아의 세계</h3>
+        <ul>
+          <li><span class="dot"></span>수면 교육의 진짜 의미</li>
+          <li><span class="dot"></span>요즘 수유 트렌드</li>
+          <li><span class="dot"></span>울음소리 읽는 법</li>
+        </ul>
+      </div>
+      <div class="module-card fade">
+        <div class="module-label">Module 2</div>
+        <div class="module-age">6~12개월</div>
+        <h3>이유식과 탐색의 시작</h3>
+        <ul>
+          <li><span class="dot"></span>시판 이유식 vs 만들어 먹이기</li>
+          <li><span class="dot"></span>안전한 촉감놀이</li>
+          <li><span class="dot"></span>분리불안 대처법</li>
+        </ul>
+      </div>
+      <div class="module-card fade">
+        <div class="module-label">Module 3</div>
+        <div class="module-age">12~18개월</div>
+        <h3>걷기 시작, 언어 폭발 전야</h3>
+        <ul>
+          <li><span class="dot"></span>안전하게 걷기 돕기</li>
+          <li><span class="dot"></span>첫 단어 끌어내기</li>
+          <li><span class="dot"></span>떼쓰기 시작할 때</li>
+        </ul>
+      </div>
+      <div class="module-card fade">
+        <div class="module-label">Module 4</div>
+        <div class="module-age">18~24개월</div>
+        <h3>자아 등장, 고집의 시작</h3>
+        <ul>
+          <li><span class="dot"></span>훈육의 적기인가?</li>
+          <li><span class="dot"></span>식습관 전쟁 평화롭게 끝내기</li>
+          <li><span class="dot"></span>미디어 노출 기준</li>
+        </ul>
+      </div>
+      <div class="module-card fade">
+        <div class="module-label">Module 5</div>
+        <div class="module-age">24~30개월</div>
+        <h3>언어와 사회성의 꽃</h3>
+        <ul>
+          <li><span class="dot"></span>어린이집 적응 돕기</li>
+          <li><span class="dot"></span>친구와 싸울 때 개입하기</li>
+          <li><span class="dot"></span>배변 훈련의 징후</li>
+        </ul>
+      </div>
+      <div class="module-card fade">
+        <div class="module-label">Module 6</div>
+        <div class="module-age">30~36개월</div>
+        <h3>유아기 진입, 정서 코칭</h3>
+        <ul>
+          <li><span class="dot"></span>감정 읽어주고 훈육하기</li>
+          <li><span class="dot"></span>상상력 키워주는 대화법</li>
+          <li><span class="dot"></span>스스로 하기 격려하기</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section id="instructor">
+  <div class="container">
+    <div class="inner fade">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div>
+        <div class="badge" style="margin-bottom:1rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          유아교육 전문가 · 보육교사 1급
+        </div>
+        <blockquote>"나도 다 안다고 생각했던 할머니였습니다."</blockquote>
+        <p>자식 농사 다 지어놓고 손주를 안았을 때, 세상이 참 많이 변해 있었습니다. 며느리와 딸이 왜 저렇게 유난일까 섭섭했던 적도 있었죠. 하지만 요즘의 육아 과학을 알고 나니 그 마음이 이해가 가더군요.</p>
+        <p>부모와 조부모 간의 든든한 육아 통역사가 되어 드리겠습니다. 옛 지혜의 따뜻함에 요즘 과학의 정확함을 더해보세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center mb-12 fade">
+      <h2 class="section-title">부담 없는 가격으로 시작하세요</h2>
+      <p class="section-sub">커피 한 잔 값으로 배우는 가장 확실한 손주 사랑법</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade">
+        <div class="tier-name">기본</div>
+        <div class="amount">₩4,900<span>/월</span></div>
+        <div class="desc">월령별 핵심 강의 + 자료</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>월령별 핵심 강의 시청</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>강의 요약 PDF 제공</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%">멤버십 시작하기</button>
+      </div>
+      <div class="price-card popular fade">
+        <div class="popular-badge">가장 인기</div>
+        <div class="tier-name">스탠다드</div>
+        <div class="amount">₩9,900<span>/월</span></div>
+        <div class="desc">기본 + 상황별 대처 + Q&A</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>기본 플랜의 모든 혜택</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>상황별 대처 강의</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>월 1회 통합 Q&A 영상</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%">멤버십 시작하기</button>
+      </div>
+      <div class="price-card fade">
+        <div class="tier-name">프리미엄</div>
+        <div class="amount">₩19,900<span>/월</span></div>
+        <div class="desc">전체 + 전문가 라이브 + 커뮤니티</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>스탠다드 플랜의 모든 혜택</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>월 1회 전문가 라이브 Q&A</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>수강생 전용 커뮤니티</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%">멤버십 시작하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container fade">
+    <h2>가장 든든한 조력자,<br/>부모님께 드리는 최고의 선물</h2>
+    <p>어머님, 아버님이 손주를 사랑하는 마음은 이미 완벽합니다.<br/>거기에 요즘의 방법을 조금만 더해보세요.</p>
+    <a href="#pricing" class="btn btn-primary btn-lg">
+      부모님께 선물하기
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 우리 손주, 요즘 방식으로. All rights reserved.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
